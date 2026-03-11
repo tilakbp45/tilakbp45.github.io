@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tilak Patel | Finance @ Rutgers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --teal-dark: #0f766e;
+      --teal-muted: #ccfbf1;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --text-dark: #0f172a;
+      --text-mid: #334155;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 6%;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--teal-dark); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-mid); font-size: 0.9rem; font-weight: 500;
+      position: relative; transition: color 0.2s;
+    }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; background: var(--teal); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a:hover::after { width: 100%; }
+    .btn-nav {
+      padding: 0.65rem 1.4rem; background: var(--teal); color: #fff; border: none;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(13,148,136,0.3);
+    }
+    .btn-nav:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 8rem 6% 5rem;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #f8fafc 100%);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; top: -150px; right: -150px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,148,136,0.08) 0%, transparent 70%); pointer-events: none;
+    }
+    #hero::after {
+      content: ''; position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(20,184,166,0.05) 0%, transparent 70%); pointer-events: none;
+    }
+    .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 4rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-block; background: var(--teal-muted); color: var(--teal-dark);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.6rem);
+      font-weight: 900; line-height: 1.08; margin-bottom: 0.6rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title span { color: var(--teal); }
+    .hero-subtitle { font-size: 1.2rem; font-weight: 500; color: var(--teal-dark); margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-desc { font-size: 1.03rem; color: var(--text-light); line-height: 1.78; max-width: 520px; margin-bottom: 2.5rem; animation: fadeUp 0.6s 0.3s ease both; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.4s ease both; }
+    .btn-primary {
+      padding: 0.85rem 2rem; background: var(--teal); color: #fff; border: none;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(13,148,136,0.28);
+    }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(13,148,136,0.32); }
+    .btn-secondary {
+      padding: 0.85rem 2rem; background: transparent; color: var(--teal-dark);
+      border: 2px solid var(--teal); border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--teal-muted); transform: translateY(-2px); }
+    .hero-photo-wrap { flex-shrink: 0; animation: fadeUp 0.7s 0.15s ease both; }
+    .hero-photo {
+      width: 330px; height: 330px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      object-fit: cover; object-position: center 10%;
+      border: 5px solid var(--teal-light); box-shadow: 0 24px 70px rgba(13,148,136,0.22);
+      animation: morph 9s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      25%      { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50%      { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+      75%      { border-radius: 50% 40% 60% 30% / 40% 70% 60% 40%; }
+    }
+
+    /* ── SHARED ── */
+    section { padding: 6rem 6%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag { display: inline-block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.1rem; }
+    .section-subtitle { font-size: 1.03rem; color: var(--text-light); line-height: 1.78; max-width: 600px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--off-white); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .about-content p { color: var(--text-mid); line-height: 1.82; margin-bottom: 1.2rem; font-size: 1.01rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
+    .stat-card { background: var(--white); border-radius: 14px; padding: 1.5rem; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--teal); }
+    .stat-label { font-size: 0.83rem; color: var(--text-light); margin-top: 0.2rem; font-weight: 500; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .skill-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; position: relative; overflow: hidden;
+    }
+    .skill-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--teal-dark), var(--teal-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+    .skill-card:hover { transform: translateY(-5px); box-shadow: 0 16px 44px rgba(0,0,0,0.1); border-color: var(--teal-light); }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-icon { font-size: 1.9rem; margin-bottom: 0.9rem; }
+    .skill-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .skill-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1.1rem; }
+    .skill-bar { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--teal-dark), var(--teal-light)); border-radius: 3px; transition: width 1.4s ease; }
+
+    /* ── EXPERIENCE / TIMELINE ── */
+    #experience { background: var(--off-white); }
+    .timeline { max-width: 860px; margin: 0 auto; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 22px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--teal-light), var(--border)); }
+    .timeline-item { padding-left: 66px; margin-bottom: 2.8rem; position: relative; }
+    .timeline-dot { position: absolute; left: 12px; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); border: 3px solid white; box-shadow: 0 0 0 3px var(--teal-light); transition: transform 0.2s; }
+    .timeline-item:hover .timeline-dot { transform: scale(1.15); }
+    .timeline-date { font-size: 0.78rem; font-weight: 700; color: var(--teal); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .timeline-company { font-weight: 600; color: var(--text-mid); margin-bottom: 0.7rem; font-size: 0.95rem; }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li { font-size: 0.93rem; color: var(--text-light); line-height: 1.72; padding-left: 1.3rem; position: relative; margin-bottom: 0.2rem; }
+    .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-weight: 700; font-size: 0.85rem; top: 0.05rem; }
+
+    /* ── COURSEWORK & LANGUAGES ── */
+    #extras { background: var(--white); }
+    .extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+    .extras-card { background: var(--off-white); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+    .extras-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .pill {
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 100px;
+      padding: 0.4rem 1rem; font-size: 0.88rem; font-weight: 500; color: var(--text-mid);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .pill:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-muted); }
+    .lang-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+    .lang-name { font-weight: 600; font-size: 0.95rem; }
+    .lang-level { font-size: 0.82rem; color: var(--teal-dark); background: var(--teal-muted); padding: 0.2rem 0.7rem; border-radius: 100px; font-weight: 600; }
+
+    /* ── CONTACT ── */
+    #contact { background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%); color: white; }
+    .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .contact-text .section-tag { color: var(--teal-muted); }
+    .contact-text .section-title { color: white; }
+    .contact-text .section-subtitle { color: rgba(255,255,255,0.75); }
+    .contact-links { margin-top: 2.2rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-link { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.88); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s, transform 0.2s; }
+    .contact-link:hover { color: white; transform: translateX(5px); }
+    .contact-link-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.14); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: background 0.2s; }
+    .contact-link:hover .contact-link-icon { background: rgba(255,255,255,0.24); }
+    .contact-form-card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 24px 70px rgba(0,0,0,0.16); }
+    .contact-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--text-dark); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.15rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text-mid); margin-bottom: 0.38rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.72rem 1rem; border: 1.5px solid var(--border);
+      border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      color: var(--text-dark); outline: none; resize: vertical; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.11); }
+    .form-group textarea { min-height: 95px; }
+    .btn-form { width: 100%; padding: 0.88rem; background: var(--teal); color: white; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+    .btn-form:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--text-dark); color: rgba(255,255,255,0.5); padding: 2rem 6%; text-align: center; font-size: 0.88rem; }
+    footer strong { color: rgba(255,255,255,0.85); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero-inner { flex-direction: column; text-align: center; }
+      .hero-desc { margin: 0 auto 2.5rem; }
+      .hero-ctas { justify-content: center; }
+      .hero-photo { width: 250px; height: 250px; }
+      .about-grid, .contact-inner, .extras-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">Tilak Patel</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#extras">More</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn-nav" href="#contact">Get In Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">👋 Welcome to my portfolio</div>
+      <h1 class="hero-title">Hi, I'm <span>Tilak Patel</span></h1>
+      <p class="hero-subtitle">Finance Major · Rutgers Business School · Class of 2029</p>
+      <p class="hero-desc">
+        A motivated finance student at Rutgers Business School with hands-on work experience,
+        strong community leadership, and a passion for building meaningful impact — in business and beyond.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">View My Experience</a>
+        <a href="https://www.linkedin.com/in/tilak-patel-a5356b273/" target="_blank" class="btn-secondary">LinkedIn →</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="tilak.jpg" alt="Tilak Patel" class="hero-photo" />
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-content reveal">
+      <span class="section-tag">About Me</span>
+      <h2 class="section-title">Finance-driven, community-focused, always growing.</h2>
+      <p>
+        I'm a Finance major at Rutgers Business School (Class of 2029) with a 3.4 GPA, building a
+        strong foundation in financial accounting, microeconomics, and corporate finance fundamentals.
+        I'm based in Old Bridge, NJ.
+      </p>
+      <p>
+        Beyond academics, I've led youth programs for 40–60 participants at BAPS Swaminarayan Mandir,
+        organized 10+ annual events, and mentored 20+ younger members — developing real leadership
+        skills that complement my finance education.
+      </p>
+      <p>
+        Previously I served as President of DECA and Vice President of my school's STEM Club, giving
+        me a track record of driving results through teamwork and initiative.
+      </p>
+    </div>
+    <div class="reveal">
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">3.4</div>
+          <div class="stat-label">GPA at Rutgers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2029</div>
+          <div class="stat-label">Expected Graduation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Members Mentored</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Languages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <span class="section-tag">What I Bring</span>
+      <h2 class="section-title">Skills & Strengths</h2>
+      <p class="section-subtitle">A toolkit built through finance coursework, real work experience, and years of leadership.</p>
+    </div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Financial Accounting</div>
+      <div class="skill-desc">Balance sheets, income statements, and core accounting principles from coursework at Rutgers.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🧮</div>
+      <div class="skill-name">Microsoft Excel & Sheets</div>
+      <div class="skill-desc">Data organization, formulas, budgeting models, and financial analysis spreadsheets.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Customer Service</div>
+      <div class="skill-desc">Served 100+ customers per shift at Dunkin' — accurate, fast, and consistently professional.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏆</div>
+      <div class="skill-name">Leadership & Coordination</div>
+      <div class="skill-desc">Led DECA (30–50 members) and STEM Club (30–40 members) as President and VP respectively.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌍</div>
+      <div class="skill-name">Community Outreach</div>
+      <div class="skill-desc">Organized 10+ annual events and coordinated 15–25 volunteers for cultural and educational programs.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI Tools (LLMs)</div>
+      <div class="skill-desc">Proficient with ChatGPT, Claude, Gemini, CoPilot & Perplexity for research and productivity.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & LEADERSHIP -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <span class="section-tag">My Journey</span>
+      <h2 class="section-title">Education, Experience & Leadership</h2>
+      <p class="section-subtitle">Where I've studied, worked, led, and served.</p>
+    </div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2025 – 2029</div>
+      <div class="timeline-role">B.S. in Finance</div>
+      <div class="timeline-company">Rutgers Business School · New Brunswick, NJ · GPA: 3.4/4.0</div>
+      <ul class="timeline-bullets">
+        <li>Relevant coursework: Microeconomics, Macroeconomics, Financial Accounting</li>
+        <li>Member of BCF (Business Career Fair) and BAPS Campus Fellowship</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Feb 2025 – Sep 2025</div>
+      <div class="timeline-role">Crew Member, Operations</div>
+      <div class="timeline-company">Dunkin' · Marlboro, NJ</div>
+      <ul class="timeline-bullets">
+        <li>Served 100+ customers per shift by preparing food and beverages efficiently in a fast-paced environment</li>
+        <li>Delivered consistent customer service by processing orders, handling payments, and resolving issues</li>
+        <li>Maintained speed, accuracy, and strict food safety standards during high-volume shifts</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Mar 2022 – Present</div>
+      <div class="timeline-role">Youth Coordinator</div>
+      <div class="timeline-company">BAPS Swaminarayan Mandir · Edison, NJ</div>
+      <ul class="timeline-bullets">
+        <li>Coordinate and lead weekly programs for 40–60 youth participants, emphasizing discipline and teamwork</li>
+        <li>Organize 10+ annual events, managing schedules and coordinating 15–25 volunteers per event</li>
+        <li>Mentor 20+ younger members through ongoing guidance, promoting accountability and community involvement</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">High School</div>
+      <div class="timeline-role">President, DECA</div>
+      <div class="timeline-company">Old Bridge High School · Old Bridge, NJ · GPA: 3.8/4.0</div>
+      <ul class="timeline-bullets">
+        <li>Led 30–50 members by organizing meetings, competitions, and events promoting professional development</li>
+        <li>Also served as Vice President of STEM Club, supporting 30–40 members with collaborative projects</li>
+        <li>Member of National Honor Society and volunteer with Yogi Cup Basketball League</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- COURSEWORK, LANGUAGES, COMMUNITY -->
+<section id="extras">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <span class="section-tag">A Bit More</span>
+      <h2 class="section-title">Coursework, Languages & Community</h2>
+    </div>
+  </div>
+  <div class="extras-grid">
+    <div class="extras-card reveal">
+      <h3>📚 Relevant Coursework</h3>
+      <div class="pill-list">
+        <span class="pill">Microeconomics</span>
+        <span class="pill">Macroeconomics</span>
+        <span class="pill">Financial Accounting</span>
+        <span class="pill">Corporate Finance</span>
+        <span class="pill">Budgeting & Planning</span>
+      </div>
+    </div>
+    <div class="extras-card reveal">
+      <h3>🌐 Languages</h3>
+      <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+      <div class="lang-row"><span class="lang-name">Gujarati</span><span class="lang-level">Fluent</span></div>
+      <div class="lang-row"><span class="lang-name">Hindi</span><span class="lang-level">Conversational</span></div>
+      <div class="lang-row"><span class="lang-name">Sanskrit</span><span class="lang-level">Basic</span></div>
+    </div>
+    <div class="extras-card reveal">
+      <h3>🤲 Community Service</h3>
+      <div class="pill-list">
+        <span class="pill">BAPS Charities Walkathon</span>
+        <span class="pill">National Honor Society</span>
+        <span class="pill">Yogi Cup Basketball League</span>
+        <span class="pill">BAPS Campus Fellowship</span>
+      </div>
+    </div>
+    <div class="extras-card reveal">
+      <h3>💻 Software</h3>
+      <div class="pill-list">
+        <span class="pill">Microsoft Excel</span>
+        <span class="pill">PowerPoint</span>
+        <span class="pill">Microsoft Word</span>
+        <span class="pill">Google Sheets</span>
+        <span class="pill">Claude AI</span>
+        <span class="pill">ChatGPT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text reveal">
+      <span class="section-tag">Let's Connect</span>
+      <h2 class="section-title">Open to Opportunities</h2>
+      <p class="section-subtitle">
+        Interested in internships, finance opportunities, or just want to connect?
+        I'd love to hear from you.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:tbp45@scarletmail.rutgers.edu" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          tbp45@scarletmail.rutgers.edu
+        </a>
+        <a href="tel:8484445925" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          (848) 444-5925
+        </a>
+        <a href="https://www.linkedin.com/in/tilak-patel-a5356b273/" target="_blank" class="contact-link">
+          <span class="contact-link-icon">💼</span>
+          linkedin.com/in/tilak-patel-a5356b273
+        </a>
+        <a class="contact-link">
+          <span class="contact-link-icon">📍</span>
+          Old Bridge, NJ · Rutgers Business School
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form-card">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jane Smith" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="jane@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="I'd love to connect about..."></textarea>
+        </div>
+        <button class="btn-form">Send Message ✉️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Tilak Patel</strong> · Finance @ Rutgers Business School, Class of 2029 · Built with Claude AI</p>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : ''; });
+  });
+</script>
+</body>
+</html>
